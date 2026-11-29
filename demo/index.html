@@ -11,6 +11,52 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="https://ds.lucianlabs.ca/waveloop.css" />
     <script type="module" src="https://ds.lucianlabs.ca/waveloop.js"></script>
+    <link rel="canonical" href="https://super-mouse.lucianlabs.ca/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lucian Labs" />
+    <meta property="og:title" content="super-mouse — @dank-inc/super-mouse" />
+    <meta property="og:description" content="Interactive demo of @dank-inc/super-mouse — a pointer-state object with normalised coordinates and decaying inertia." />
+    <meta property="og:url" content="https://super-mouse.lucianlabs.ca/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="super-mouse — @dank-inc/super-mouse" />
+    <meta name="twitter:description" content="Interactive demo of @dank-inc/super-mouse — a pointer-state object with normalised coordinates and decaying inertia." />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "@dank-inc/super-mouse",
+  "description": "A pointer-state object you read in your render loop instead of wiring six listeners: normalised coordinates, button map, scroll accumulators and decaying inertia.",
+  "url": "https://super-mouse.lucianlabs.ca/",
+  "codeRepository": "https://github.com/lucian-labs/super-mouse",
+  "programmingLanguage": "TypeScript",
+  "keywords": [
+    "mouse",
+    "physics",
+    "fun",
+    "listeners",
+    "event",
+    "interactive",
+    "creative",
+    "pointer",
+    "scroll",
+    "inertia",
+    "canvas"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Elijah Lucian",
+    "url": "https://elijahlucian.ca"
+  },
+  "sameAs": [
+    "https://www.npmjs.com/package/@dank-inc/super-mouse",
+    "https://github.com/lucian-labs/super-mouse"
+  ],
+  "license": "https://spdx.org/licenses/MIT.html"
+}
+    </script>
+    <!-- The static block below is for readers without JavaScript; the wl-demo shell replaces it. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>.js .wl-static { display: none; }</style>
   </head>
   <body>
     <wl-demo
@@ -23,6 +69,34 @@
     >
       <div id="app"></div>
     </wl-demo>
+    <main class="wl-static">
+      <h1>super mouse</h1>
+      <p>A pointer-state object you read in your render loop instead of wiring six listeners: normalised coordinates, button map, scroll accumulators and decaying inertia.</p>
+      <pre><code>npm i @dank-inc/super-mouse</code></pre>
+      <pre><code>import { SuperMouse } from "@dank-inc/super-mouse"
+
+const canvas = document.querySelector("canvas")!
+const mouse = new SuperMouse({ element: canvas, scrollScale: 0.01 })
+
+const draw = () =&gt; {
+  // u/v are 0..1 across the element, so they map straight onto the canvas
+  ctx.fillRect(mouse.u * canvas.width, mouse.v * canvas.height, 10, 10)
+  if (mouse.clicked) doSomething()
+
+  mouse.update() // decays inertia — nothing decays unless you call this
+  requestAnimationFrame(draw)
+}
+
+draw()
+
+// when the component unmounts / the sketch is torn down
+mouse.destroy()</code></pre>
+      <p>
+        <a href="https://www.npmjs.com/package/@dank-inc/super-mouse">@dank-inc/super-mouse on npm</a> ·
+        <a href="https://github.com/lucian-labs/super-mouse">source on GitHub</a> ·
+        <a href="https://lucianlabs.ca/packages/">all packages</a>
+      </p>
+    </main>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

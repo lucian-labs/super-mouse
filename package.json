@@ -2,11 +2,12 @@
   "name": "@dank-inc/super-mouse",
   "version": "0.14.0",
   "author": "Elijah Lucian",
-  "description": "A dank mouse utility!",
+  "description": "A pointer-state object you read in your render loop instead of wiring six listeners: normalised coordinates, button map, scroll accumulators and decaying inertia.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dank-inc/super-mouse"
+    "url": "git+https://github.com/lucian-labs/super-mouse.git"
   },
+  "homepage": "https://super-mouse.lucianlabs.ca",
   "files": [
     "lib"
   ],
@@ -20,7 +21,11 @@
     "listeners",
     "event",
     "interactive",
-    "creative"
+    "creative",
+    "pointer",
+    "scroll",
+    "inertia",
+    "canvas"
   ],
   "scripts": {
     "dev": "vite --config vite.demo.config.ts",

@@ -1,0 +1,42 @@
+# @dank-inc/super-mouse
+
+> A pointer-state object you read in your render loop instead of wiring six listeners: normalised coordinates, button map, scroll accumulators and decaying inertia.
+
+Interactive demo of @dank-inc/super-mouse, by Elijah Lucian (Lucian Labs). Written in TypeScript, licence MIT.
+
+## Install
+
+```sh
+npm i @dank-inc/super-mouse
+```
+
+## Example
+
+```ts
+import { SuperMouse } from "@dank-inc/super-mouse"
+
+const canvas = document.querySelector("canvas")!
+const mouse = new SuperMouse({ element: canvas, scrollScale: 0.01 })
+
+const draw = () => {
+  // u/v are 0..1 across the element, so they map straight onto the canvas
+  ctx.fillRect(mouse.u * canvas.width, mouse.v * canvas.height, 10, 10)
+  if (mouse.clicked) doSomething()
+
+  mouse.update() // decays inertia — nothing decays unless you call this
+  requestAnimationFrame(draw)
+}
+
+draw()
+
+// when the component unmounts / the sketch is torn down
+mouse.destroy()
+```
+
+## Links
+
+- [Live demo](https://super-mouse.lucianlabs.ca/): the interactive page this file sits beside
+- [README](https://github.com/lucian-labs/super-mouse/blob/main/README.md): full usage and API notes
+- [Source on GitHub](https://github.com/lucian-labs/super-mouse)
+- [@dank-inc/super-mouse on npm](https://www.npmjs.com/package/@dank-inc/super-mouse)
+- [All Lucian Labs packages](https://lucianlabs.ca/packages/)
